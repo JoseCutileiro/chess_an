@@ -24,9 +24,10 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
-  "description": "Free chess analysis. Powered by your own CPU.",
+  "description": "Chess analysis, powered by your own CPU.",
   "scripts": {
     "sync-engine": "node scripts/sync-engine.mjs",
     "predev": "npm run sync-engine",
@@ -38,6 +39,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "build-openings": "node scripts/build-openings.mjs"
+    "build-openings": "node scripts/build-openings.mjs",
+    "deploy": "npm run build && wrangler deploy"
   }
 }

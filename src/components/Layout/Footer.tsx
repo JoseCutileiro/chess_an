@@ -13,7 +13,7 @@ export function Footer() {
       {' · '}
       <a className={link} href={`${ENGINE_FOLDER}/SOURCE.txt`}>Build details</a>
       {' · '}
-      <a className={link} href="/THIRD_PARTY_LICENSES.md">Other licences</a>
+      <a className={link} href={`${import.meta.env.BASE_URL}THIRD_PARTY_LICENSES.md`}>Other licences</a>
     </footer>
   );
 }

@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { ENGINE_VERSION } from '../../src/engine/engineConfig';
 
-const SCRIPT = `/engine/stockfish-${ENGINE_VERSION}/stockfish-19-lite-single.js`;
+const SCRIPT = '/engine/stockfish-19.0.2/stockfish-19-lite-single.js';
 
 test('the real engine speaks UCI in a Web Worker @cross', async ({ page }) => {
   await page.goto('/');

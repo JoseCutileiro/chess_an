@@ -5,10 +5,10 @@ export const ENGINE_NAME = 'Stockfish 19 Lite';
 /** Part of every cache key: results from another engine build are never reused. */
 export const ENGINE_ID = `stockfish-${ENGINE_VERSION}-lite-single`;
 
-/** Versioned folder filled by scripts/sync-engine.mjs. */
-export const ENGINE_FOLDER = `/engine/stockfish-${ENGINE_VERSION}`;
-/** Stockfish.js reads the .wasm location from the worker URL's hash. */
-export const ENGINE_WORKER_URL = `${ENGINE_FOLDER}/engine-worker.js#${encodeURIComponent(`${ENGINE_FOLDER}/stockfish-19-lite-single.wasm`)}`;
+/** Versioned folder filled by scripts/sync-engine.mjs. Relative to the page. */
+export const ENGINE_FOLDER = `${import.meta.env.BASE_URL}engine/stockfish-${ENGINE_VERSION}`;
+/** Stockfish.js reads the .wasm location from the worker URL's hash, relative to the worker. */
+export const ENGINE_WORKER_URL = `${ENGINE_FOLDER}/engine-worker.js#stockfish-19-lite-single.wasm`;
 export const ENGINE_SOURCE_URL = `https://github.com/nmrugg/stockfish.js/tree/v${ENGINE_VERSION}`;
 
 export const DEPTH_OPTIONS = [10, 12, 15, 18, 20, 22, 25] as const;

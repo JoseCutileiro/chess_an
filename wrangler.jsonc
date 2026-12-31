@@ -1,7 +1,25 @@
 {
+  // OpenChessReview on 42Games. `npm run deploy` builds dist/ and deploys this Worker.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "open-chess-review",
-  "compatibility_date": "2026-12-01",
-  // Static files only: there is no Worker script, so nothing runs on the server.
-  "assets": { "directory": "./dist" }
+  "name": "chess-review",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-11-01",
+
+  // 42games.pt/play/chess-review/ (the rest of 42games.pt is the 42games Worker).
+  "routes": [
+    { "pattern": "42games.pt/play/chess-review", "zone_name": "42games.pt" },
+    { "pattern": "42games.pt/play/chess-review/*", "zone_name": "42games.pt" }
+  ],
+  // No other address: it would be a way around the Premium check.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // Every file goes through the Worker first, because the whole app is Premium.
+  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": true },
+
+  "vars": { "ACCOUNTS_URL": "https://42games.pt" },
+  "services": [{ "binding": "ACCOUNTS", "service": "42games", "entrypoint": "Accounts" }],
+
+  // Secret: SESSION_SECRET (wrangler secret put SESSION_SECRET).
+  "observability": { "enabled": true }
 }

@@ -58,7 +58,7 @@ export function HomePage() {
         <div className="grid min-w-0 gap-6">
           <div>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">OpenChessReview</h1>
-            <p className="mt-2 text-lg text-muted sm:text-xl">Free chess analysis. Powered by your own CPU.</p>
+            <p className="mt-2 text-lg text-muted sm:text-xl">Chess analysis, powered by your own CPU.</p>
           </div>
           {games ? (
             <GameSelector
@@ -87,7 +87,7 @@ export function HomePage() {
           )}
           <p className="text-sm text-muted">
             <strong className="text-ink">Your games never leave your device.</strong> Stockfish runs inside this tab, so
-            there is no account and no limit.
+            you can review as many as you like.
           </p>
         </div>
         <SamplePreview onOpen={() => analyse(SAMPLE_PGN)} />

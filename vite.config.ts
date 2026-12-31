@@ -33,6 +33,8 @@ function contentSecurityPolicy(): Plugin {
 }
 
 export default defineConfig({
+  // Relative, so the same build works at a domain's root and inside a folder.
+  base: './',
   plugins: [react(), tailwindcss(), contentSecurityPolicy()],
   build: { license: { fileName: 'THIRD_PARTY_LICENSES.md' } },
   test: {

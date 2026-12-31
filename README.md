@@ -1,10 +1,10 @@
 # OpenChessReview
 
-Free chess analysis. Powered by your own CPU.
+Chess analysis, powered by your own CPU.
 
 Upload or paste a PGN and get an evaluation of every position, best moves, move classifications, accuracy for each
-player and an evaluation graph. Stockfish runs as WebAssembly in a Web Worker inside the visitor's browser. There is no
-backend, no account and no analytics.
+player and an evaluation graph. Stockfish runs as WebAssembly in a Web Worker inside the visitor's browser. Games are
+never uploaded and there are no analytics.
 
 ## Run it locally
 
@@ -40,6 +40,7 @@ src/
   storage/     IndexedDB, with a memory fallback
   hooks/       Connects the above to React
   components/  UI          pages/  Home and analysis
+worker/        Premium check on 42Games (not needed elsewhere)
 ```
 
 - **Engine.** `ChessEngineService` starts `engine-worker.js`, a small wrapper that loads the unmodified Stockfish script
@@ -100,17 +101,18 @@ The browser needs WebAssembly SIMD: any current Chrome, Edge or Firefox, or Safa
 
 ## Deployment
 
-The site is static. `wrangler.jsonc` deploys `dist/` as a Cloudflare Worker with static assets and no Worker script, so
-nothing is computed on the server. In the Cloudflare dashboard, create a Worker from this repository with:
+**On your own.** `npm run build` produces a static site in `dist/` that works on any host, at the root or in a folder.
+Serve `.wasm` as `application/wasm`. `/assets/*` and `/engine/*/stockfish-*` can be cached forever. No cross-origin
+isolation headers are needed.
 
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
+**On 42Games** it is a Premium app at https://42games.pt/play/chess-review/. `worker/index.ts` signs people in with their
+42Games account and serves files only to Premium players. It never sees a chess game. 42Games lists the app in
+`UTILITIES` (`src/games.js` in 42GamesLauncher), which has to be deployed first.
 
-The Worker's name in the dashboard has to match `name` in `wrangler.jsonc`. Every push to `main` then deploys.
-Cloudflare Pages also works: same build command, output directory `dist`.
-
-`public/_headers` makes browsers keep the engine and the hashed assets for a year. No cross-origin isolation headers are
-needed for the single-threaded engine.
+```bash
+openssl rand -hex 32 | npx wrangler secret put SESSION_SECRET   # once
+npm run deploy
+```
 
 ## Licensing
 
