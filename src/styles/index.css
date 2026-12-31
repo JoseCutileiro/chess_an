@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+@import '@lichess-org/chessground/assets/chessground.base.css';
+@import '@lichess-org/chessground/assets/chessground.cburnett.css';
+
+:root {
+  color-scheme: dark;
+  --page: #191b1a;
+  --panel: #222524;
+  --raised: #2c302e;
+  --line: #3b403d;
+  --ink: #eef0ec;
+  --muted: #a7aea9;
+  --accent: #62b8a6;
+  --accent-ink: #0e1f1b;
+  --plot: #3a3f3c;
+  --danger: #ff8a80;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #f1f3f0;
+  --panel: #ffffff;
+  --raised: #e8ebe7;
+  --line: #cdd3ce;
+  --ink: #1b1f1d;
+  --muted: #59625d;
+  --accent: #1f6f63;
+  --accent-ink: #ffffff;
+  --plot: #b3bab5;
+  --danger: #b3261e;
+}
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--raised);
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--muted);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .btn-icon {
+    min-width: 2.75rem;
+    padding: 0 0.6rem;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--page);
+    color: var(--ink);
+  }
+}
+
+/* Board */
+.board-frame {
+  /* Fits the column, and leaves room for the header and controls on short screens. */
+  width: min(100%, max(18rem, calc(100dvh - 12.5rem)));
+}
+cg-board {
+  background: repeating-conic-gradient(#7393a0 0% 25%, #e3e7e3 0% 50%) 0 0 / 25% 25%;
+}
+cg-board square.last-move {
+  background: rgb(214 190 60 / 0.45);
+}
+cg-board square.selected {
+  background: rgb(40 120 100 / 0.55);
+}
+.cg-wrap coords {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+/* Labels sit inside the corner of their own square at every board size. */
+.cg-wrap coords.ranks {
+  top: 1px;
+  left: 3px;
+}
+.cg-wrap coords.ranks coord {
+  transform: none;
+}
+.cg-wrap coords.files {
+  bottom: 0;
+  left: 0;
+  text-align: right;
+}
+.cg-wrap coords.files coord {
+  flex: 0 0 12.5%;
+  padding-right: 3px;
+}
+/* Chessground names these by text colour for ranks and by square colour for files. */
+.cg-wrap coords.ranks .coord-light,
+.cg-wrap coords.files .coord-dark {
+  color: #f4f7f5;
+}
+.cg-wrap coords.ranks .coord-dark,
+.cg-wrap coords.files .coord-light {
+  color: #47626d;
+}
+.cg-wrap .cg-custom-svgs text {
+  fill: #101211;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+}
+
+.eval-fill {
+  transition: height 300ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

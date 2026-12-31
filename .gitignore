@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# Copied from node_modules/stockfish by scripts/sync-engine.mjs
+public/engine/
+test-results/
+playwright-report/
+*.local
+.DS_Store
+.wrangler/

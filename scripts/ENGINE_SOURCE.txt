@@ -1,0 +1,24 @@
+OpenChessReview distributes the following engine files, unmodified:
+
+  stockfish-19-lite-single.js
+    sha256 2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c
+  stockfish-19-lite-single.wasm
+    sha256 ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de
+
+They come from the npm package stockfish@19.0.2 and are byte-identical to the
+files attached to the Stockfish.js release v19.0.2.
+
+Stockfish.js: Copyright (c) 2026 Chess.com, LLC, by Nathan Rugg.
+Based on Stockfish, Copyright (c) T. Romstad, M. Costalba, J. Kiiski,
+G. Linscott and the other Stockfish contributors.
+Neural network nn-61e7af4bb97d by Chris Bao (sscg13).
+
+License: GNU General Public License, version 3. See COPYING.txt in this folder.
+
+Complete corresponding source code for exactly this version, including the build
+script (build.js; Emscripten 6.0.9), at no charge:
+
+  Browse:   https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+  Download: https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.2.tar.gz
+  Commit:   6ab3d63f7fe06d609b113f1caff2eac039542843
+  Build:    ./build.js --single-threaded --lite
